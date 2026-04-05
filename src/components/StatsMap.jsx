@@ -1,5 +1,6 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import * as d3 from 'd3';
+import { motion, useMotionValue, useTransform, animate } from 'framer-motion';
 
 const FILLS = [
   '#e8b030', '#d08a18', '#c87818', '#bf6c14',
@@ -8,6 +9,21 @@ const FILLS = [
   '#e2b030', '#c46a10', '#d09020', '#bb6418',
   '#dba224', '#c56c12', '#e0981c', '#b05e10',
 ];
+
+const RollingNumber = ({ value }) => {
+  const count = useMotionValue(0);
+  const rounded = useTransform(count, (latest) => Math.floor(latest).toLocaleString());
+
+  useEffect(() => {
+    const controls = animate(count, value, {
+      duration: 3,
+      ease: 'easeOut',
+    });
+    return controls.stop;
+  }, [value, count]);
+
+  return <motion.span>{rounded}</motion.span>;
+};
 
 const StatsMap = () => {
   const svgRef = useRef(null);
@@ -80,12 +96,16 @@ const StatsMap = () => {
           justifyContent: 'center',
           textAlign: 'center',
           gap: '10px',
+          pointerEvents: 'none',
         }}
       >
-        <span
+        <motion.span
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.2 }}
           style={{
             display: 'inline-block',
-           
             color: '#fff',
             fontFamily: 'Inter, system-ui, sans-serif',
             fontSize: '12px',
@@ -97,9 +117,13 @@ const StatsMap = () => {
           }}
         >
           Our Impact in Numbers
-        </span>
+        </motion.span>
 
-        <h2
+        <motion.h2
+          initial={{ opacity: 0, scale: 0.9 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.4 }}
           style={{
             fontFamily: '"Playfair Display", Georgia, serif',
             fontWeight: 800,
@@ -109,20 +133,26 @@ const StatsMap = () => {
             letterSpacing: '-0.01em',
           }}
         >
-          11,658,467
-        </h2>
+          <RollingNumber value={11658467} />
+        </motion.h2>
 
-        <span
+        <motion.span
+          initial={{ opacity: 0, y: -20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.6 }}
           style={{
             fontFamily: 'Inter, system-ui, sans-serif',
-            fontWeight: 300,
-            fontSize: 'clamp(12px, 1.4vw, 16px)',
-            letterSpacing: '0.16em',
-            color: 'rgba(255,255,255,0.78)',
+            fontWeight: 800,
+            fontSize: 'clamp(14px, 1.8vw, 24px)',
+            letterSpacing: '0.3em',
+            color: 'rgba(255,255,255,1)',
+            textTransform: 'uppercase',
+            marginTop: '10px',
           }}
         >
-          Towels Exported Worldwide
-        </span>
+          SILKIN EXPORT
+        </motion.span>
       </div>
     </section>
   );
