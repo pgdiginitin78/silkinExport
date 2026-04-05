@@ -41,7 +41,7 @@ const cardVariants = {
 
 const Products = () => (
   <section id="collections" className="bg-[#FAFAF8] py-16 sm:py-20 lg:py-24">
-    <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
+    <div className="w-full mx-auto px-4 sm:px-6 lg:px-40">
 
       {/* Section label + title */}
       <div className="text-center mb-12">

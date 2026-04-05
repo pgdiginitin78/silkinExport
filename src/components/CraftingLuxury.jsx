@@ -5,7 +5,7 @@ import CraftingLuxuryImg from "../assets/Crafting luxury towels.png"
 const CraftingLuxury = () => {
   return (
     <>
-      <section className="py-12 sm:py-16 md:py-20 px-4 md:px-10 lg:py-24 bg-stone-50">
+      <section className="py-12 sm:py-16 md:py-20 px-4 md:px-32 lg:py-24 bg-stone-50">
         <div className="w-full mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row items-center gap-8 sm:gap-12 lg:gap-16">
 
@@ -54,7 +54,7 @@ const CraftingLuxury = () => {
           </div>
         </div>
       </section>
-      <section className="py-12 sm:py-16 md:py-20 px-4 md:px-10 lg:py-24 bg-white">
+      <section className="py-12 sm:py-16 md:py-20 px-4 md:px-32 lg:py-24 bg-white">
         <div className="w-full mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row items-center gap-8 sm:gap-12 lg:gap-16">
 

@@ -103,7 +103,7 @@ const Hero = () => {
         className="relative z-10 w-full h-full flex items-center"
         style={{ minHeight: 'calc(100svh - 64px)' }}
       >
-        <div className="w-full px-4 sm:px-6 md:px-8 lg:px-12">
+        <div className="w-full px-4 sm:px-6 md:px-8 lg:px-40">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}

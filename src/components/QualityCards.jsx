@@ -26,8 +26,8 @@ const cards = [
 
 export default function FeatureCards() {
   return (
-    <div className=" flex items-center justify-center px-6 py-28" style={{ backgroundColor: "#f5f0e8" }}>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full max-w-7xl">
+    <div className=" flex items-center justify-center px-6 md:px-32 py-28" style={{ backgroundColor: "#f5f0e8" }}>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full ">
         {cards.map(({ icon: Icon, title, description }) => (
           <div
             key={title}
